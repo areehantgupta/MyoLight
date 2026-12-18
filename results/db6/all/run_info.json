@@ -1,0 +1,52 @@
+{
+ "labels": [
+  0,
+  1,
+  3,
+  4,
+  6,
+  9,
+  10,
+  11
+ ],
+ "single_channel": 9,
+ "single_reason": "live ch 9 = file column 11: largest Large-Diameter/rest RMS ratio (median 4.35x, day-1 morning, 10 subjects) among channels that aren't dead",
+ "cfg": {
+  "seed": 20261215,
+  "data": {
+   "mat_dir": "/data/db6/mat",
+   "zip_dir": "/data/db6/zips",
+   "cache_dir": "/data/db6/feat"
+  },
+  "windows": {
+   "win_ms": 200,
+   "hop_ms": 100,
+   "zc_thresh": 2e-06
+  },
+  "balance": {
+   "rest_to_class_mean": true
+  },
+  "calibration": {
+   "cal_rest_s": 6.0
+  },
+  "channels": {
+   "single": 9,
+   "single_reason": "live ch 9 = file column 11: largest Large-Diameter/rest RMS ratio (median 4.35x, day-1 morning, 10 subjects) among channels that aren't dead"
+  },
+  "cnn": {
+   "seq_len": 5,
+   "epochs": 15,
+   "patience": 4,
+   "batch": 256,
+   "lr": 0.002,
+   "width": 32,
+   "dropout": 0.2
+  },
+  "logreg": {
+   "C": 1.0,
+   "max_iter": 400
+  }
+ },
+ "n_windows": 683262,
+ "n_eval": 509789
+}

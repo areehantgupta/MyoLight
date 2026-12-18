@@ -1,0 +1,15 @@
+// MyoLight lamp GATT database. compiled into myolight.h by pico_btstack_make_gatt_header.
+// UUIDs must match firmware/xiao/myolight_xiao/link.cpp (host_tests/check_uuids.py checks)
+// uppercase on purpose, BTstack builds the handle macro names from this text
+
+PRIMARY_SERVICE, GAP_SERVICE
+CHARACTERISTIC, GAP_DEVICE_NAME, READ, "MyoLight"
+
+PRIMARY_SERVICE, GATT_SERVICE
+CHARACTERISTIC, GATT_DATABASE_HASH, READ,
+
+// lamp service
+PRIMARY_SERVICE, 6E4C1A00-3B9D-4F62-A8E1-5C0D7B2F9E41
+// brightness: exactly 1 byte, 0 = off, 1..255 = level. readable so a phone app
+// (nRF Connect etc) can check what the lamp thinks it is set to
+CHARACTERISTIC, 6E4C1A01-3B9D-4F62-A8E1-5C0D7B2F9E41, READ | WRITE | WRITE_WITHOUT_RESPONSE | DYNAMIC,

@@ -1,0 +1,49 @@
+# DB6 experiment settings. anything here that changes results gets copied
+# into results/db6/run_info.json so a results table can be traced back.
+
+seed = 20261215
+
+[data]
+mat_dir = "/data/db6/mat"      # or point zip_dir at the downloaded DB6_sN_a/b.zip files
+zip_dir = "/data/db6/zips"
+cache_dir = "/data/db6/feat"
+
+[windows]
+win_ms = 200
+hop_ms = 100
+# Delsys signals are in volts. in S1_D1_T1 rest rms is ~3-7 uV on most live
+# channels and the median sample-to-sample step at rest is ~1 uV, so 2 uV stops
+# zc counting most of the noise-floor wiggles. picked from rest noise only,
+# before any classifier was run - not tuned on accuracy
+zc_thresh = 2e-6
+
+[balance]
+# rest is ~2.5x more windows than any one grasp. keep this many rest windows
+# per recording = mean count of the 7 grasp classes, so 12.5% really is chance
+rest_to_class_mean = true
+
+[calibration]
+# session-rest normalisation uses the first cal_rest_s seconds of *cued* rest
+# (stimulus == 0, the protocol cue, not the refined labels). everything before
+# the end of that stretch is dropped from evaluation in BOTH conditions so the
+# normalised and un-normalised runs score exactly the same windows
+cal_rest_s = 6.0
+
+[channels]
+# DB6 files carry no electrode names, so the channel was chosen by the rule in
+# single_reason below. index into the 14 live channels, NOT the 16 file columns
+single = 9
+single_reason = "live ch 9 = file column 11: largest Large-Diameter/rest RMS ratio (median 4.35x, day-1 morning, 10 subjects) among channels that aren't dead"
+
+[cnn]
+seq_len = 5          # windows per sequence (5 windows = 600 ms of signal)
+epochs = 15
+patience = 4
+batch = 256
+lr = 2e-3
+width = 32
+dropout = 0.2
+
+[logreg]
+C = 1.0              # fixed a priori, not tuned
+max_iter = 400

@@ -1,0 +1,43 @@
+# MyoLight predictions, written before the DB6 run.
+
+[db6.accuracy]
+# "Within a session: 65-75% (all 14 channels), 25-35% (one channel)"
+within_all = [65.0, 75.0]
+within_single = [25.0, 35.0]
+# "Across days: 40-50% / 18-25%"
+across_all = [40.0, 50.0]
+across_single = [18.0, 25.0]
+# "Across people: 20-30% / close to the 12.5% chance level"
+loso_all = [20.0, 30.0]
+loso_single = "chance"
+
+[db6.normalisation]
+# "normalising to each session's resting signal will recover approximately
+#  one third to one half of the accuracy loss across days"
+across_recovered_fraction = [0.3333, 0.5]
+# "only 2-5 percentage points across people"
+loso_recovered_pp = [2.0, 5.0]
+
+[db6.reasoning]
+text = """one channel mainly measures muscle effort rather than grasp shape. it
+therefore loses fewer percentage points in some comparisons partly because its
+performance already starts close to chance."""
+
+[device]
+# MyoLight's own recordings (not yet collected)
+clench_detected_of_50 = [46, 50]
+false_triggers_typing_per_min = [0.0, 0.0]
+false_triggers_lifting_per_min = [1.0, 3.0]
+latency_ms = [100.0, 200.0]
+
+[operational]
+# how the predictions are scored:
+#  - accuracy = mean over the 10 subjects of each subject's mean fold accuracy,
+#    in %. a range prediction is "correct" if that mean lies inside the range.
+#    the 95% bootstrap CI over subjects is reported next to it
+#  - "close to chance" = mean accuracy <= chance + 5 percentage points (17.5%)
+#  - predictions are scored separately for each decoder (LDA, logreg, CNN)
+#  - "loss across days" = within-session acc (no norm) - across-day acc (no norm);
+#    recovered fraction = (across with norm - across without) / that loss
+#  - "across people" recovery = loso acc with norm - loso acc without, in pp
+chance_margin_pp = 5.0
